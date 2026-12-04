@@ -1,14 +1,15 @@
 # Vo Dinh Thang – Portfolio
 
-Personal portfolio of **Võ Đình Thắng**, Full-stack Developer (React · Next.js · TypeScript · Node.js · Java).
+Personal freelance portfolio of **Võ Đình Thắng**, Full-Stack Developer (React · Next.js · TypeScript · Node.js · PostgreSQL).
 
-Built with **Next.js (App Router) + TypeScript + CSS Modules**, exported as a fully static site.
+Built with **Next.js (App Router) + TypeScript + CSS Modules**, exported as a fully static bilingual site (`/` in English, `/vi/` in Vietnamese).
 
 ## Highlights
 
-- **Static export** – `next build` outputs plain HTML/CSS/JS to `out/`, so it can be hosted anywhere (Vercel, GitHub Pages, Netlify).
-- **Accessible by default** – semantic landmarks, skip link, visible focus styles, keyboard-friendly mobile menu (Escape to close), `prefers-reduced-motion` support.
-- **SEO ready** – page metadata, Open Graph, `Person` JSON-LD structured data, generated `sitemap.xml` and `robots.txt`.
+- **Bilingual static export** – `next build` outputs plain HTML/CSS/JS to `out/` with dedicated English (`/`) and Vietnamese (`/vi/`) routes, so it can be hosted anywhere (Vercel, GitHub Pages, Netlify).
+- **Accessible by default** – semantic landmarks, skip link, visible focus styles, keyboard-friendly mobile menu (`Escape` to close and restore focus), `prefers-reduced-motion` support.
+- **SEO ready** – localized page metadata, Open Graph + Twitter cards, `hreflang` alternates, `Person` JSON-LD structured data, generated `sitemap.xml` and `robots.txt`.
+- **Static-friendly contact form** – builds a formatted enquiry in WhatsApp or the visitor's email client with zero backend or data storage.
 - **Tested** – Playwright end-to-end tests on desktop and mobile viewports.
 - **CI** – GitHub Actions runs lint, type check, build and E2E tests on every push and pull request.
 
@@ -34,8 +35,9 @@ First time running tests locally: `npx playwright install chromium`.
 
 ## Editing content
 
-All text lives in [`src/data/profile.ts`](src/data/profile.ts): summary, skills, experience and personal projects.
-To add a project, append an entry to `personalProjects`. Replace `public/cv-vo-dinh-thang.pdf` to update the downloadable CV.
+- Shared facts (name, contact links, companies, tech stack) live in [`src/data/profile.ts`](src/data/profile.ts).
+- Localized copy lives in [`src/content/en.ts`](src/content/en.ts) and [`src/content/vi.ts`](src/content/vi.ts), typed by [`src/content/types.ts`](src/content/types.ts).
+- Deployment URL and base-path helpers live in [`src/data/site.ts`](src/data/site.ts).
 
 ## Deploying
 
@@ -59,9 +61,13 @@ If the repository is named `<username>.github.io`, leave `NEXT_PUBLIC_BASE_PATH`
 
 ```
 src/
-  app/          layout, page, sitemap.ts, robots.ts, global styles
-  components/   one component + CSS Module per section
-  data/         profile.ts (content) and site.ts (URL settings)
+  app/
+    (en)/       English root layout and `/` page
+    (vi)/       Vietnamese root layout and `/vi/` page
+    globals.css, icon.svg, robots.ts, sitemap.ts
+  components/   Shared shell, section components and CSS Modules
+  content/      Typed English & Vietnamese copy (`en.ts`, `vi.ts`, `types.ts`)
+  data/         `profile.ts` (shared facts) and `site.ts` (URL settings)
 e2e/            Playwright tests
-public/         CV PDF and static assets
+public/         Static assets (`opengraph-image.png`, `.nojekyll`, PDFs)
 ```

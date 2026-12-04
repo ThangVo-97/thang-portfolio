@@ -1,28 +1,66 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("Portfolio home page", () => {
-  test("shows name, title and SEO metadata", async ({ page }) => {
-    await page.goto("/");
+const pages = [
+  {
+    path: "/",
+    lang: "en",
+    headline: /business idea into a web product/,
+    sections: ["What I can build for you", "A product I built end to end", "How we'll work together", "Tell me about your project"],
+    switchTo: "Tiếng Việt",
+  },
+  {
+    path: "/vi/",
+    lang: "vi",
+    headline: /ý tưởng kinh doanh của bạn/,
+    sections: ["Mình có thể làm gì cho bạn", "Sản phẩm mình làm từ đầu đến cuối", "Mình làm việc với bạn thế nào", "Kể mình nghe về dự án của bạn"],
+    switchTo: "English",
+  },
+];
 
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Võ Đình Thắng");
-    await expect(page.getByText("Full-stack Developer", { exact: true }).first()).toBeVisible();
-    await expect(page).toHaveTitle(/Vo Dinh Thang/);
+for (const p of pages) {
+  test.describe(`Home page (${p.lang})`, () => {
+    test("shows the client-facing headline and SEO metadata", async ({ page }) => {
+      await page.goto(p.path);
+      await expect(page.locator("html")).toHaveAttribute("lang", p.lang);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.headline);
+      await expect(page).toHaveTitle(/Full-Stack/);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{60,}/);
+      await expect(page.locator('link[rel="alternate"][hreflang="vi"]')).toHaveCount(1);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content",
+        p.lang === "vi" ? /opengraph-image-vi\.png$/ : /opengraph-image\.png$/,
+      );
 
-    const description = page.locator('meta[name="description"]');
-    await expect(description).toHaveAttribute("content", /React/);
+      const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+      expect(JSON.parse(jsonLd ?? "{}")).toMatchObject({ "@type": "Person", name: "Vo Dinh Thang" });
+    });
 
-    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(JSON.parse(jsonLd ?? "{}")).toMatchObject({ "@type": "Person", name: "Vo Dinh Thang" });
+    test("renders every main section", async ({ page }) => {
+      await page.goto(p.path);
+      for (const name of p.sections) {
+        await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
+      }
+      await expect(page.getByRole("heading", { level: 3, name: "Tomova" })).toBeAttached();
+    });
+
+    test("language switch links to the other locale", async ({ page }) => {
+      await page.goto(p.path);
+      const link = page.getByRole("link", { name: p.switchTo }).first();
+      const other = pages.find((o) => o !== p)!;
+      await expect(link).toHaveAttribute("href", other.path);
+    });
+
+    test("page has no horizontal overflow", async ({ page }) => {
+      await page.goto(p.path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
   });
+}
 
-  test("renders every main section", async ({ page }) => {
-    await page.goto("/");
-    for (const name of ["Building products people use every day", "Tools I work with", "Where I've worked", "Let's work together"]) {
-      await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
-    }
-    await expect(page.getByRole("heading", { name: "Galaxy Finx" })).toBeAttached();
-  });
-
+test.describe("Home page", () => {
   test("skip link moves focus to main content", async ({ page, isMobile }) => {
     test.skip(isMobile, "Keyboard navigation is a desktop concern");
     await page.goto("/");
@@ -43,47 +81,106 @@ test.describe("Portfolio home page", () => {
     }
   });
 
-  test("CV download link points to an existing PDF", async ({ page, request }) => {
+  test("Zalo and WhatsApp links use the right number", async ({ page }) => {
     await page.goto("/");
-    const href = await page.getByRole("link", { name: "Download CV (PDF)" }).getAttribute("href");
-    expect(href).toMatch(/\.pdf$/);
-    const res = await request.get(href!);
-    expect(res.ok()).toBeTruthy();
-    expect(res.headers()["content-type"]).toContain("pdf");
+    await expect(page.locator('a[href="https://zalo.me/0397284003"]').first()).toBeAttached();
+    await expect(page.locator('a[href="https://wa.me/84397284003"]').first()).toBeAttached();
   });
 
-  test("page has no horizontal overflow", async ({ page }) => {
+  test("demo videos load lazily and exist", async ({ page, request }) => {
     await page.goto("/");
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    const videos = page.locator("#work video");
+    await expect(videos).toHaveCount(3);
+    for (let i = 0; i < 3; i++) {
+      const video = videos.nth(i);
+      await expect(video).toHaveAttribute("poster", /\.jpg$/);
+      const src = await video.getAttribute("src");
+      const res = await request.head(src!);
+      expect(res.ok()).toBeTruthy();
+      expect(res.headers()["content-type"]).toContain("video/mp4");
+    }
+    // Nothing is fetched before the section is scrolled into view.
+    await expect(videos.first()).toHaveAttribute("preload", "none");
+  });
+
+  test("contact form opens WhatsApp with the details filled in", async ({ page, context }) => {
+    // Don't hit the real WhatsApp site; just capture the URL the form opens.
+    let opened = "";
+    await context.route("https://wa.me/**", (route) => {
+      opened = route.request().url();
+      return route.fulfill({ body: "ok" });
+    });
+    await page.goto("/");
+    const form = page.locator("form");
+    await form.getByLabel("Your name").fill("Jane Founder");
+    await form.getByLabel("Email").fill("jane@example.com");
+    await form.getByLabel("Project type").selectOption("mvp");
+    await form.getByLabel("Estimated budget").selectOption("1500-5000");
+    await form.getByLabel("When do you need it?").selectOption("1m");
+    await form.getByLabel("About your project").fill("A booking app for my spa.");
+
+    await form.getByRole("button", { name: "Send via WhatsApp" }).click();
+    await expect.poll(() => opened).not.toBe("");
+    const url = decodeURIComponent(opened);
+    expect(url).toContain("wa.me/84397284003");
+    expect(url).toContain("Jane Founder");
+    expect(url).toContain("MVP for a startup");
+    expect(url).toContain("$1,500 – $5,000");
+  });
+
+  test("contact form requires the key fields", async ({ page }) => {
+    await page.goto("/");
+    let popped = false;
+    page.on("popup", () => (popped = true));
+    await page.locator("form").getByRole("button", { name: "Send via WhatsApp" }).click();
+    await expect(page.locator("form").getByLabel("Your name")).toHaveJSProperty("validity.valueMissing", true);
+    expect(popped).toBe(false);
   });
 });
 
-test.describe("Mobile navigation", () => {
-  test("menu opens, navigates and closes", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Menu button is only shown on small screens");
-    await page.goto("/");
+test.describe("Mobile", () => {
+  test.beforeEach(({ isMobile }) => {
+    test.skip(!isMobile, "Only shown on small screens");
+  });
 
+  test("fixed contact bar is visible", async ({ page }) => {
+    await page.goto("/");
+    const bar = page.getByRole("navigation", { name: "Quick contact" });
+    await expect(bar.getByRole("link", { name: /Zalo/ })).toBeVisible();
+    await expect(bar.getByRole("link", { name: /WhatsApp/ })).toBeVisible();
+  });
+
+  test("menu opens, navigates and closes", async ({ page }) => {
+    await page.goto("/");
     const menuButton = page.getByRole("button", { name: "Open menu" });
     await expect(menuButton).toHaveAttribute("aria-expanded", "false");
     await menuButton.click();
 
     const nav = page.getByRole("navigation", { name: "Primary" });
-    await expect(nav.getByRole("link", { name: "Experience" })).toBeVisible();
-    await nav.getByRole("link", { name: "Experience" }).click();
+    await expect(nav.getByRole("link", { name: "Services" })).toBeVisible();
+    await nav.getByRole("link", { name: "Services" }).click();
 
-    await expect(page).toHaveURL(/#experience$/);
-    await expect(nav.getByRole("link", { name: "Experience" })).toBeHidden();
+    await expect(page).toHaveURL(/#services$/);
+    await expect(nav.getByRole("link", { name: "Services" })).toBeHidden();
   });
 
-  test("Escape closes the menu", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Menu button is only shown on small screens");
+  test("Escape closes the menu", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
     await expect(page.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
+    const openButton = page.getByRole("button", { name: "Open menu" });
+    await expect(openButton).toHaveAttribute("aria-expanded", "false");
+    await expect(openButton).toBeFocused();
+  });
+
+  test("clicking outside closes the menu", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await expect(nav.getByRole("link", { name: "Work" })).toBeVisible();
+    const viewport = page.viewportSize()!;
+    await page.mouse.click(viewport.width / 2, viewport.height - 160);
+    await expect(nav.getByRole("link", { name: "Work" })).toBeHidden();
   });
 });

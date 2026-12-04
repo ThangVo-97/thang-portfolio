@@ -1,0 +1,151 @@
+.card {
+  display: grid;
+  gap: 26px;
+  padding: 36px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(155, 140, 255, 0.1), transparent 40%),
+    var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.head h3 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.card h4 {
+  margin: 0 0 6px;
+  color: var(--accent-cyan);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.mediaMain {
+  grid-column: 1 / -1;
+}
+
+.media figure {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.media figcaption {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.story p {
+  color: var(--text-muted);
+}
+
+.results ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  line-height: 1.55;
+}
+
+.timeline {
+  color: var(--text);
+}
+
+.timeline span {
+  margin-right: 8px;
+  color: var(--accent-cyan);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.details {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.details summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.details summary:hover {
+  color: var(--text);
+}
+
+.detailsBody {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.detailsBody ul:first-child {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+.detailsBody ul:first-child li::marker {
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  font-weight: 600;
+}
+
+.soon {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 24px 20px;
+  }
+
+  .media,
+  .story,
+  .results ul {
+    grid-template-columns: 1fr;
+  }
+}

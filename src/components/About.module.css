@@ -1,50 +1,94 @@
 .grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 40px;
 }
 
 .text {
   display: grid;
+  align-content: start;
   gap: 16px;
   color: var(--text-muted);
 }
 
-.edu {
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0;
+  list-style: none;
 }
 
-.edu strong {
+.points li {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.points strong {
   color: var(--text);
   font-weight: 600;
 }
 
-.facts {
+.side {
   display: grid;
+  align-content: start;
   gap: 14px;
-  margin: 0;
-}
-
-.fact {
-  display: flex;
-  flex-direction: column-reverse;
-  padding: 18px 20px;
+  padding: 24px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
 
-.fact dd {
-  margin: 0;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--accent);
+.portraitWrap {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
 }
 
-.fact dt {
-  margin-top: 4px;
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.side h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.side h3:not(:first-child) {
+  margin-top: 10px;
+}
+
+.background {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.background li {
+  display: grid;
+}
+
+.background strong {
+  font-weight: 600;
+}
+
+.background span {
   color: var(--text-muted);
   font-size: 14px;
 }
@@ -53,14 +97,10 @@
   .grid {
     grid-template-columns: 1fr;
   }
-
-  .facts {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 @media (max-width: 560px) {
-  .facts {
+  .points {
     grid-template-columns: 1fr;
   }
 }

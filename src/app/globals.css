@@ -1,16 +1,17 @@
 :root {
-  --bg: #0b0d17;
-  --bg-elevated: #12152a;
-  --bg-card: #161a33;
-  --border: #262b4d;
-  --text: #eef0ff;
-  --text-muted: #a4a9c8;
-  --accent: #a9abff;
-  --accent-strong: #c7c8ff;
-  --navy: #0b1240;
-  --radius: 14px;
-  --max-width: 1080px;
-  --header-height: 64px;
+  --bg: #090a0d;
+  --bg-elevated: #101216;
+  --bg-card: #111318;
+  --border: #24272f;
+  --text: #f4f3ed;
+  --text-muted: #a2a5ae;
+  --accent: #9b8cff;
+  --accent-strong: #c3bcff;
+  --accent-cyan: #67d7ff;
+  --ink: #17132a;
+  --radius: 18px;
+  --max-width: 1120px;
+  --header-height: 72px;
   color-scheme: dark;
 }
 
@@ -29,13 +30,13 @@ body {
   margin: 0;
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--text);
   background:
-    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(120, 122, 255, 0.18), transparent 70%),
-    radial-gradient(ellipse 50% 35% at 100% 30%, rgba(120, 122, 255, 0.08), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
     var(--bg);
-  background-attachment: fixed;
+  background-size: 48px 48px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -62,11 +63,16 @@ a:hover {
   border-radius: 6px;
 }
 
+/* <main> is focused programmatically by the skip link; no need to outline the whole page. */
+main:focus {
+  outline: none;
+}
+
 .container {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 28px;
 }
 
 .skip-link {
@@ -76,7 +82,7 @@ a:hover {
   z-index: 100;
   padding: 10px 16px;
   background: #fff;
-  color: var(--navy);
+  color: var(--ink);
   font-weight: 600;
   border-radius: 8px;
 }
@@ -106,5 +112,12 @@ a:hover {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Room for the fixed mobile contact bar. */
+@media (max-width: 760px) {
+  body {
+    padding-bottom: 72px;
   }
 }

@@ -1,33 +1,54 @@
-import { education, profile } from "@/data/profile";
+import Image from "next/image";
+import type { Content, Locale } from "@/content";
+import { background, profile } from "@/data/profile";
+import { asset } from "@/data/site";
 import { Section } from "./Section";
+import { Tags } from "./Tags";
 import styles from "./About.module.css";
 
-export function About() {
+export function About({ t, locale }: { t: Content; locale: Locale }) {
+  const a = t.about;
   return (
-    <Section id="about" eyebrow="About" title="Building products people use every day">
+    <Section id="about" eyebrow={a.eyebrow} title={a.title}>
       <div className={styles.grid}>
         <div className={styles.text}>
-          <p>{profile.summary}</p>
-          <p>
-            I&apos;ve worked across call-center tools, audit software and banking platforms, collaborating with teams in
-            Vietnam and India. I care about clean component boundaries, measurable performance and code that the next
-            developer can pick up easily.
-          </p>
-          <p className={styles.edu}>
-            <strong>{education.degree}</strong>
-            <br />
-            {education.school} · {education.period}
-          </p>
+          {a.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <ul className={styles.points}>
+            {a.points.map((pt) => (
+              <li key={pt.title}>
+                <strong>{pt.title}</strong>
+                <span>{pt.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <dl className={styles.facts}>
-          {profile.facts.map((f) => (
-            <div key={f.label} className={styles.fact}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className={styles.side}>
+          <div className={styles.portraitWrap}>
+            <Image
+              src={asset("/avatar.jpg")}
+              alt={`${profile.name} – ${profile.title}`}
+              width={512}
+              height={512}
+              className={styles.portrait}
+            />
+          </div>
+          <h3>{a.backgroundTitle}</h3>
+          <ul className={styles.background}>
+            {background.map((b) => (
+              <li key={b.company}>
+                <strong>{b.company}</strong>
+                <span>
+                  {b.domain[locale]} · {b.period}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <h3>{a.stackTitle}</h3>
+          <Tags items={profile.stack} label={a.stackTitle} />
+        </div>
       </div>
     </Section>
   );

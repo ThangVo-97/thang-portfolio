@@ -1,0 +1,45 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(9, 10, 13, 0.92);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+  }
+
+  .bar a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .zalo {
+    background: rgba(0, 104, 255, 0.18);
+  }
+
+  .whatsapp {
+    background: rgba(37, 211, 102, 0.14);
+  }
+
+  .bar .quote {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+}
