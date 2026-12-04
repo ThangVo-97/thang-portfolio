@@ -1,0 +1,9 @@
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 804;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0f1116;
+}
