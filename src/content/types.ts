@@ -13,6 +13,29 @@ export type Service = {
   timeline: string;
 };
 
+/**
+ * A screenshot or screen recording.
+ * - image: `src` is the full path, e.g. "/projects/tomova/admin/dashboard.jpg"
+ * - video: `src` has no extension; "<src>.mp4" and a "<src>.jpg" poster must both exist
+ */
+export type Media = {
+  type: "image" | "video";
+  src: string;
+  caption: string;
+  /** Mobile screens are shown in a narrow phone-shaped frame. Defaults to desktop. */
+  device?: "desktop" | "mobile";
+};
+
+/** One application inside a product (landing page, admin, mobile app…), shown as a tab. */
+export type AppShowcase = {
+  id: string;
+  name: string;
+  audience: string;
+  description: string;
+  highlights: string[];
+  media: Media[];
+};
+
 export type CaseStudy = {
   name: string;
   tagline: string;
@@ -22,8 +45,8 @@ export type CaseStudy = {
   timeline: string;
   features: string[];
   tech: string[];
-  /** Screen recordings in public/videos/ (path without extension; .mp4 video and .jpg poster). */
-  media: { src: string; caption: string }[];
+  /** The applications that make up the product, one tab each. */
+  apps: AppShowcase[];
   /** Add the live demo here once it is public, e.g. { label: "Live demo", href: "https://..." }. */
   links: { label: string; href: string }[];
 };
@@ -77,7 +100,11 @@ export type Content = {
       features: string;
       tech: string;
       demoSoon: string;
-      media: string;
+      apps: string;
+      usedBy: string;
+      mediaSoon: string;
+      enlarge: string;
+      close: string;
     };
     projects: CaseStudy[];
   };

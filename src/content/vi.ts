@@ -77,7 +77,7 @@ export const vi: Content = {
   },
   work: {
     eyebrow: "Dự án",
-    title: "Sản phẩm mình làm từ đầu đến cuối",
+    title: "Dự án tiêu biểu",
     labels: {
       problem: "Vấn đề",
       solution: "Mình đã làm gì",
@@ -86,7 +86,11 @@ export const vi: Content = {
       features: "Tính năng chính",
       tech: "Chi tiết kỹ thuật",
       demoSoon: "Demo sẽ sớm được cập nhật",
-      media: "Video quay màn hình",
+      apps: "Các ứng dụng trong sản phẩm",
+      usedBy: "Dành cho",
+      mediaSoon: "Ảnh chụp màn hình sẽ sớm được cập nhật",
+      enlarge: "Phóng to ảnh",
+      close: "Đóng",
     },
     projects: [
       {
@@ -110,10 +114,60 @@ export const vi: Content = {
           "Đăng nhập không cần mật khẩu bằng mã gửi qua email; người đi đăng nhập bằng số điện thoại",
           "Xuất file Word và PDF",
         ],
-        media: [
-          { src: "/videos/tomova-landing", caption: "Landing page: người đi thấy gì trên điện thoại" },
-          { src: "/videos/tomova-trip-day", caption: "Một ngày của chuyến đi: đổi phút chót, thông báo, điểm danh, chi phí" },
-          { src: "/videos/tomova-how-it-works", caption: "Cách hoạt động qua 5 bước, từ nhập Excel đến sau chuyến đi" },
+        apps: [
+          {
+            id: "landing",
+            name: "Landing page",
+            audience: "Công ty và đơn vị lữ hành",
+            description: "Giới thiệu sản phẩm trong vài giây và chuyển người xem thành khách đăng ký dùng thử.",
+            highlights: ["Dựng sẵn trang tĩnh để tải nhanh và tốt cho SEO", "Form đăng ký dùng thử", "Trang chính sách bảo mật và điều khoản"],
+            media: [
+              { type: "video", src: "/videos/tomova-landing", caption: "Phần đầu trang: người đi thấy gì trên điện thoại" },
+              { type: "video", src: "/videos/tomova-trip-day", caption: "Một ngày của chuyến đi: đổi phút chót, thông báo, điểm danh, chi phí" },
+              { type: "video", src: "/videos/tomova-how-it-works", caption: "Cách hoạt động qua 5 bước" },
+            ],
+          },
+          {
+            id: "admin",
+            name: "Trang quản trị",
+            audience: "Ban tổ chức, điều hành và kế toán",
+            description: "Nơi công ty quản lý mọi chuyến đi: người đi, xe, phòng, tiền và phê duyệt trên cùng một chỗ.",
+            highlights: [
+              "Nhập danh sách người đi từ Excel, rồi xếp xe và phòng",
+              "Thu phí, thông báo, lịch trình và hỏi đáp cho từng chuyến",
+              "Dự toán, đặt dịch vụ và thanh toán nhà cung cấp với duyệt 2 cấp",
+              "Lãi lỗ từng chuyến, xuất file Word và PDF",
+            ],
+            media: [],
+          },
+          {
+            id: "traveler",
+            name: "App người đi",
+            audience: "Người đi",
+            description: "Mở từ link trong nhóm Zalo, tìm tên mình, nhập 4 số cuối điện thoại là thấy đủ thông tin chuyến đi.",
+            highlights: [
+              "Vé, xe, phòng và lịch trình trên một màn hình",
+              "Thông báo, album ảnh và khảo sát",
+              "Cài ra màn hình chính, dùng được khi mất sóng",
+            ],
+            media: [],
+          },
+          {
+            id: "guide",
+            name: "App hướng dẫn viên",
+            audience: "Hướng dẫn viên",
+            description: "Giúp hướng dẫn viên quản lý xe của mình trong chuyến, kể cả khi mất sóng.",
+            highlights: ["Điểm danh từng xe chỉ với 1 chạm", "Gửi thông báo đúng người", "Ghi chi phí và ký nhận phiếu điều tour"],
+            media: [],
+          },
+          {
+            id: "sale",
+            name: "App Sale",
+            audience: "Nhân viên kinh doanh",
+            description: "Giúp nhân viên Sale theo dõi các chuyến mình phụ trách và ghi chi phí ngay trên điện thoại.",
+            highlights: ["Xem nhanh chuyến đang chạy và đã đi", "Ghi chi phí chuyến đi từ điện thoại"],
+            media: [],
+          },
         ],
         tech: ["React", "TypeScript", "Vite", "TanStack Query", "Tailwind CSS", "Node.js", "Express", "Prisma", "PostgreSQL", "PWA (offline)", "Playwright"],
         links: [],

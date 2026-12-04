@@ -1,5 +1,5 @@
 import type { Content } from "@/content";
-import { DemoVideo } from "./DemoVideo";
+import { AppTabs } from "./AppTabs";
 import { Section } from "./Section";
 import { Tags } from "./Tags";
 import styles from "./Work.module.css";
@@ -16,18 +16,7 @@ export function Work({ t }: { t: Content }) {
             <p className={styles.tagline}>{p.tagline}</p>
           </header>
 
-          {p.media.length > 0 && (
-            <ul className={styles.media} aria-label={l.media}>
-              {p.media.map((m, i) => (
-                <li key={m.src} className={i === 0 ? styles.mediaMain : undefined}>
-                  <figure>
-                    <DemoVideo src={m.src} label={m.caption} />
-                    <figcaption>{m.caption}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          )}
+          <AppTabs apps={p.apps} labels={l} />
 
           <div className={styles.story}>
             <div>

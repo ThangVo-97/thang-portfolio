@@ -77,7 +77,7 @@ export const en: Content = {
   },
   work: {
     eyebrow: "Work",
-    title: "A product I built end to end",
+    title: "Selected work",
     labels: {
       problem: "The problem",
       solution: "What I built",
@@ -86,7 +86,11 @@ export const en: Content = {
       features: "Key features",
       tech: "Technical details",
       demoSoon: "Live demo coming soon",
-      media: "Screen recordings",
+      apps: "Applications in this product",
+      usedBy: "Used by",
+      mediaSoon: "Screenshots coming soon",
+      enlarge: "Enlarge screenshot",
+      close: "Close",
     },
     projects: [
       {
@@ -110,10 +114,60 @@ export const en: Content = {
           "Passwordless sign-in with email codes; travelers sign in with their phone number",
           "Word and PDF exports",
         ],
-        media: [
-          { src: "/videos/tomova-landing", caption: "Landing page: what travelers see on their phone" },
-          { src: "/videos/tomova-trip-day", caption: "A trip day: last-minute changes, alerts, check-in and costs" },
-          { src: "/videos/tomova-how-it-works", caption: "How it works in 5 steps, from Excel import to after the trip" },
+        apps: [
+          {
+            id: "landing",
+            name: "Landing page",
+            audience: "Companies and travel agencies",
+            description: "Explains the product in a few seconds and turns visitors into free-trial sign-ups.",
+            highlights: ["Prerendered for fast loading and SEO", "Trial sign-up form", "Privacy policy and terms pages"],
+            media: [
+              { type: "video", src: "/videos/tomova-landing", caption: "Hero: what travelers see on their phone" },
+              { type: "video", src: "/videos/tomova-trip-day", caption: "A trip day: last-minute changes, alerts, check-in and costs" },
+              { type: "video", src: "/videos/tomova-how-it-works", caption: "How it works in 5 steps" },
+            ],
+          },
+          {
+            id: "admin",
+            name: "Organizer dashboard",
+            audience: "Organizers, operators and accountants",
+            description: "Where the company runs every trip: travelers, buses, rooms, money and approvals in one place.",
+            highlights: [
+              "Import traveler lists from Excel, then assign buses and rooms",
+              "Fees, announcements, schedule and FAQ for each trip",
+              "Estimates, supplier bookings and payments with two-level approval",
+              "Profit and loss per trip, Word and PDF exports",
+            ],
+            media: [],
+          },
+          {
+            id: "traveler",
+            name: "Traveler app",
+            audience: "Travelers",
+            description: "Opened from a link in the group chat: find your name, enter the last 4 digits of your phone, and everything for the trip is there.",
+            highlights: [
+              "Ticket, bus, room and schedule on one screen",
+              "Announcements, photo album and surveys",
+              "Installable on the home screen and works offline",
+            ],
+            media: [],
+          },
+          {
+            id: "guide",
+            name: "Tour guide app",
+            audience: "Tour guides",
+            description: "Helps guides run their bus during the trip, even without signal.",
+            highlights: ["One-tap check-in for each bus", "Send announcements to the right travelers", "Record expenses and sign for tour documents"],
+            media: [],
+          },
+          {
+            id: "sale",
+            name: "Sales app",
+            audience: "Sales staff",
+            description: "Lets sales staff follow the trips they are responsible for and record costs on the go.",
+            highlights: ["Current and past trips at a glance", "Record trip expenses from the phone"],
+            media: [],
+          },
         ],
         tech: ["React", "TypeScript", "Vite", "TanStack Query", "Tailwind CSS", "Node.js", "Express", "Prisma", "PostgreSQL", "PWA (offline)", "Playwright"],
         links: [],

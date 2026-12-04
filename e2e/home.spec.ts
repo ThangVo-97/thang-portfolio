@@ -5,14 +5,14 @@ const pages = [
     path: "/",
     lang: "en",
     headline: /business idea into a web product/,
-    sections: ["What I can build for you", "A product I built end to end", "How we'll work together", "Tell me about your project"],
+    sections: ["What I can build for you", "Selected work", "How we'll work together", "Tell me about your project"],
     switchTo: "Tiếng Việt",
   },
   {
     path: "/vi/",
     lang: "vi",
     headline: /ý tưởng kinh doanh của bạn/,
-    sections: ["Mình có thể làm gì cho bạn", "Sản phẩm mình làm từ đầu đến cuối", "Mình làm việc với bạn thế nào", "Kể mình nghe về dự án của bạn"],
+    sections: ["Mình có thể làm gì cho bạn", "Dự án tiêu biểu", "Mình làm việc với bạn thế nào", "Kể mình nghe về dự án của bạn"],
     switchTo: "English",
   },
 ];
@@ -101,6 +101,27 @@ test.describe("Home page", () => {
     }
     // Nothing is fetched before the section is scrolled into view.
     await expect(videos.first()).toHaveAttribute("preload", "none");
+  });
+
+  test("app tabs switch panels by click and keyboard", async ({ page }) => {
+    await page.goto("/");
+    const tablist = page.getByRole("tablist", { name: "Applications in this product" });
+    const tabs = tablist.getByRole("tab");
+    await expect(tabs).toHaveCount(5);
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel")).toHaveCount(1);
+    await expect(page.getByRole("tabpanel").locator("video")).toHaveCount(3);
+
+    await tablist.getByRole("tab", { name: "Traveler app" }).click();
+    const panel = page.getByRole("tabpanel");
+    await expect(panel).toContainText("Travelers");
+    await expect(panel).toContainText("Screenshots coming soon");
+
+    await page.keyboard.press("ArrowRight");
+    await expect(tablist.getByRole("tab", { name: "Tour guide app" })).toBeFocused();
+    await expect(tablist.getByRole("tab", { name: "Tour guide app" })).toHaveAttribute("aria-selected", "true");
+    await page.keyboard.press("Home");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
   });
 
   test("contact form opens WhatsApp with the details filled in", async ({ page, context }) => {
