@@ -148,6 +148,6 @@ export type Content = {
       subject: string;
     };
   };
-  footer: { location: string };
+  footer: { location: string; backToTop: string; navLabel: string };
   mobileBar: { label: string };
 };

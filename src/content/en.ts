@@ -22,7 +22,7 @@ export const en: Content = {
   newTab: "(opens in a new tab)",
   hero: {
     eyebrow: "Open for freelance projects",
-    headline: "I turn your business idea into a web product that actually runs.",
+    headline: "I turn your business idea into a web product that *actually runs*.",
     intro: `Hi, I'm ${profile.name}.`,
     role: "Full-Stack Developer · React, Next.js, Node.js",
     tagline: "Business ideas, intelligently built.",
@@ -40,7 +40,7 @@ export const en: Content = {
   },
   services: {
     eyebrow: "Services",
-    title: "What I can build for you",
+    title: "What I can build *for you*",
     intro: "Pick the closest one. If your project doesn't fit neatly, tell me about it anyway.",
     timelineLabel: "Typical timeline",
     note: "Every project gets a fixed quote after a free first call, so you know the cost before any work starts.",
@@ -77,7 +77,7 @@ export const en: Content = {
   },
   work: {
     eyebrow: "Work",
-    title: "Selected work",
+    title: "Selected *work*",
     labels: {
       problem: "The problem",
       solution: "What I built",
@@ -194,7 +194,7 @@ export const en: Content = {
   },
   process: {
     eyebrow: "Process",
-    title: "How we'll work together",
+    title: "How we'll work *together*",
     steps: [
       { title: "Talk", text: "A short call or chat to understand your goals, users and deadline. Free, no commitment." },
       { title: "Quote", text: "A written scope, timeline and fixed price, so you know exactly what you get." },
@@ -211,7 +211,7 @@ export const en: Content = {
   },
   about: {
     eyebrow: "About",
-    title: "Fast delivery, without cutting corners",
+    title: "Fast delivery, *without cutting corners*",
     paragraphs: [
       `I'm a developer based in ${profile.city} with ${yearsOfExperience}+ years of building production software for banks, audit firms and call centers. Now I help founders and businesses turn their ideas into real products.`,
       "I use AI tools like Claude Code to move faster, which keeps your cost and timeline down. Speed never replaces care: every change still goes through my own code review, automated tests and security checks before it reaches you.",
@@ -227,7 +227,7 @@ export const en: Content = {
   },
   contact: {
     eyebrow: "Contact",
-    title: "Tell me about your project",
+    title: "Tell me about *your project*",
     text: "Send a few details and I'll come back with questions or a first estimate. Prefer to just chat? Message me directly.",
     reply: `I reply within 24 hours (${profile.timezone}).`,
     quickTitle: "Quick chat",
@@ -267,6 +267,6 @@ export const en: Content = {
       subject: "New project enquiry",
     },
   },
-  footer: { location: `${profile.city} · ${profile.timezone}` },
+  footer: { location: `${profile.city} · ${profile.timezone}`, backToTop: "Back to top ↑", navLabel: "Footer" },
   mobileBar: { label: "Quick contact" },
 };

@@ -24,7 +24,7 @@
 }
 
 .card:hover {
-  border-color: rgba(155, 140, 255, 0.42);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
   transform: translateY(-3px);
 }
 

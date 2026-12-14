@@ -12,6 +12,8 @@
   --radius: 18px;
   --max-width: 1120px;
   --header-height: 72px;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   color-scheme: dark;
 }
 
@@ -28,7 +30,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.7;
   color: var(--text);
@@ -46,6 +48,18 @@ h3,
 p,
 ul {
   margin: 0;
+}
+
+/* Editorial display headings: serif, with one accented word in italic (see Accent.tsx). */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.display em {
+  font-style: italic;
+  color: var(--accent-strong);
 }
 
 a {

@@ -5,7 +5,7 @@ import styles from "./Process.module.css";
 export function Process({ t }: { t: Content }) {
   const p = t.process;
   return (
-    <Section id="process" eyebrow={p.eyebrow} title={p.title}>
+    <Section id="process" tone="light" eyebrow={p.eyebrow} title={p.title}>
       <ol className={styles.steps}>
         {p.steps.map((step, i) => (
           <li key={step.title} className={styles.step}>

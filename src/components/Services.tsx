@@ -5,7 +5,7 @@ import styles from "./Services.module.css";
 export function Services({ t }: { t: Content }) {
   const s = t.services;
   return (
-    <Section id="services" eyebrow={s.eyebrow} title={s.title}>
+    <Section id="services" tone="light" eyebrow={s.eyebrow} title={s.title}>
       <p className={styles.intro}>{s.intro}</p>
       <div className={styles.grid}>
         {s.items.map((item) => (

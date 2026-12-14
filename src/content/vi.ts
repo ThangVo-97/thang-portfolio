@@ -22,7 +22,7 @@ export const vi: Content = {
   newTab: "(mở trong thẻ mới)",
   hero: {
     eyebrow: "Đang nhận dự án freelance",
-    headline: "Mình biến ý tưởng kinh doanh của bạn thành sản phẩm web chạy thật, nhanh và gọn.",
+    headline: "Mình biến ý tưởng kinh doanh của bạn thành *sản phẩm web chạy thật*, nhanh và gọn.",
     intro: `Chào bạn, mình là ${profile.name}.`,
     role: "Full-Stack Developer · React, Next.js, Node.js",
     tagline: "Business ideas, intelligently built.",
@@ -40,7 +40,7 @@ export const vi: Content = {
   },
   services: {
     eyebrow: "Dịch vụ",
-    title: "Mình có thể làm gì cho bạn",
+    title: "Mình có thể làm gì *cho bạn*",
     intro: "Chọn dịch vụ gần nhất với nhu cầu. Nếu dự án không khớp hẳn, bạn cứ nhắn để mình tư vấn.",
     timelineLabel: "Thời gian thường mất",
     note: "Mỗi dự án đều có báo giá trọn gói sau buổi trao đổi miễn phí, nên bạn biết rõ chi phí trước khi bắt đầu.",
@@ -77,7 +77,7 @@ export const vi: Content = {
   },
   work: {
     eyebrow: "Dự án",
-    title: "Dự án tiêu biểu",
+    title: "Dự án *tiêu biểu*",
     labels: {
       problem: "Vấn đề",
       solution: "Mình đã làm gì",
@@ -194,7 +194,7 @@ export const vi: Content = {
   },
   process: {
     eyebrow: "Quy trình",
-    title: "Mình làm việc với bạn thế nào",
+    title: "Mình làm việc với bạn *thế nào*",
     steps: [
       { title: "Trao đổi", text: "Gọi hoặc nhắn ngắn để hiểu mục tiêu, người dùng và thời hạn của bạn. Miễn phí, không ràng buộc." },
       { title: "Báo giá", text: "Gửi phạm vi công việc, tiến độ và giá trọn gói bằng văn bản, để bạn biết chính xác mình nhận được gì." },
@@ -211,7 +211,7 @@ export const vi: Content = {
   },
   about: {
     eyebrow: "Giới thiệu",
-    title: "Làm nhanh, nhưng không làm ẩu",
+    title: "Làm nhanh, nhưng *không làm ẩu*",
     paragraphs: [
       `Mình là lập trình viên ở TP. Hồ Chí Minh, có ${yearsOfExperience}+ năm làm phần mềm chạy thật cho ngân hàng, công ty kiểm toán và tổng đài. Giờ mình giúp founder và doanh nghiệp biến ý tưởng thành sản phẩm thật.`,
       "Mình dùng công cụ AI như Claude Code để làm nhanh hơn, nhờ đó chi phí và thời gian của bạn cũng giảm. Nhưng nhanh không có nghĩa là ẩu: mọi thay đổi đều được mình review code, chạy test tự động và kiểm tra bảo mật trước khi đến tay bạn.",
@@ -227,7 +227,7 @@ export const vi: Content = {
   },
   contact: {
     eyebrow: "Liên hệ",
-    title: "Kể mình nghe về dự án của bạn",
+    title: "Kể mình nghe về *dự án của bạn*",
     text: "Gửi vài thông tin cơ bản, mình sẽ hỏi thêm hoặc gửi báo giá sơ bộ. Muốn nói chuyện luôn? Nhắn trực tiếp cho mình.",
     reply: "Mình phản hồi trong vòng 24 giờ.",
     quickTitle: "Nhắn nhanh",
@@ -267,6 +267,6 @@ export const vi: Content = {
       subject: "Yêu cầu báo giá dự án",
     },
   },
-  footer: { location: "TP. Hồ Chí Minh · GMT+7" },
+  footer: { location: "TP. Hồ Chí Minh · GMT+7", backToTop: "Lên đầu trang ↑", navLabel: "Liên kết cuối trang" },
   mobileBar: { label: "Liên hệ nhanh" },
 };

@@ -1,5 +1,6 @@
 import type { Content } from "@/content";
 import { profile } from "@/data/profile";
+import { Accent } from "./Accent";
 import styles from "./Hero.module.css";
 
 export function Hero({ t }: { t: Content }) {
@@ -11,13 +12,13 @@ export function Hero({ t }: { t: Content }) {
           <p className={styles.hello}>
             <span aria-hidden="true">●</span> {h.eyebrow}
           </p>
-          <h1 id="hero-title" className={styles.name}>
-            {h.headline}
+          <h1 id="hero-title" className={`display ${styles.name}`}>
+            <Accent text={h.headline} />
           </h1>
           <p className={styles.lead}>
             {h.intro} <strong>{h.role}</strong>
           </p>
-          <p className={styles.tagline}>{h.tagline}</p>
+          <p className={styles.tagline} lang="en">{h.tagline}</p>
 
           <div className={styles.actions}>
             <a className={styles.primary} href="#contact">
