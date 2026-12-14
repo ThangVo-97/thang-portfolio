@@ -115,7 +115,18 @@ test.describe("Home page", () => {
     await tablist.getByRole("tab", { name: "Traveler app" }).click();
     const panel = page.getByRole("tabpanel");
     await expect(panel).toContainText("Travelers");
-    await expect(panel).toContainText("Screenshots coming soon");
+    const shots = panel.locator("img");
+    await expect(shots).toHaveCount(4);
+    for (const src of await shots.evaluateAll((imgs) => imgs.map((i) => (i as HTMLImageElement).src))) {
+      expect((await page.request.head(src)).ok()).toBeTruthy();
+    }
+
+    await shots.first().click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await tablist.getByRole("tab", { name: "Traveler app" }).focus();
 
     await page.keyboard.press("ArrowRight");
     await expect(tablist.getByRole("tab", { name: "Tour guide app" })).toBeFocused();
